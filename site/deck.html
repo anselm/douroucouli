@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Douroucouli: pitch deck</title>
+<meta name="description" content="An open project for measuring your own sleep at home: a finger oximeter ring, a phone and optionally a camera, with every reading kept in files you own.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="deck">
+<div class="top">
+  <a class="pill" href="/">Home</a>
+  <a class="pill" href="https://github.com/anselm/douroucouli">Source</a>
+  <details class="menu"><summary class="pill" aria-label="Menu">☰</summary><nav>
+    <a href="/">Home</a><a href="/deck.html">Pitch deck</a>
+    <a href="https://github.com/anselm/douroucouli/tree/main/docs">Documents</a>
+    <a href="https://github.com/anselm/douroucouli/blob/main/ARCHITECTURE.md">Architecture</a>
+    <a href="https://github.com/anselm/douroucouli/blob/main/DATA.md">Personal data</a>
+    <a href="https://github.com/anselm/douroucouli/blob/main/OPEN3.md">Open³ ledger</a>
+    <a href="https://github.com/anselm/douroucouli/blob/main/CONTRIBUTING.md">Taking part</a>
+  </nav></details>
+</div>
+<section class="slide">
+  <svg class="mark" viewBox="0 0 120 84" aria-hidden="true"><circle class="r" cx="34" cy="38" r="28"/><circle class="r" cx="86" cy="38" r="28"/><circle class="i" cx="34" cy="38" r="25.5"/><circle class="i" cx="86" cy="38" r="25.5"/><circle class="p" cx="34" cy="38" r="17"/><circle class="p" cx="86" cy="38" r="17"/><circle class="h" cx="27" cy="31" r="4.5"/><circle class="h" cx="79" cy="31" r="4.5"/><path class="n" d="M54 70h12l-6 9z"/></svg>
+  <h1>Douroucouli</h1>
+  <p class="say">doo-roo-KOO-lee · the owl monkey, the only monkey active at night</p>
+  <p class="lead" style="font-size:clamp(1.2rem,3vw,1.9rem)">Open tools for measuring your own sleep at home, over many ordinary nights.</p>
+  <p class="soft">Working draft, December 2026</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">THE GAP</p>
+  <h2>A clinic sees one night. A tracker gives you a score.</h2>
+  <ul>
+    <li><b>A sleep study</b> measures a great deal, for one or two nights, often in an unfamiliar bed.</li>
+    <li><b>A consumer tracker</b> runs every night, reports a score, and keeps the underlying signal to itself.</li>
+    <li><b>Missing:</b> something a person can run for weeks, that keeps every raw reading and shows how each number is made.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <p class="kicker">WHERE IT STARTED</p>
+  <h2>Does the position I sleep in change how often my oxygen falls?</h2>
+  <p>Sleep medicine has long known that position matters for many people with obstructive sleep apnoea.</p>
+  <p class="soft">What an individual usually lacks is their own answer, from their own bed, with enough nights behind it to trust. Sleep apnoea is the first area of focus.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">WHAT IT DOES TODAY</p>
+  <h2>Three recordings, one clock, plain files.</h2>
+  <div class="cols">
+    <div><h3>RING</h3><p><b>Oxygen, pulse, movement</b> once a second from a finger oximeter, read directly over Bluetooth.</p></div>
+    <div><h3>MICROPHONE</h3><p><b>Sound</b> from the phone, without noise suppression.</p></div>
+    <div><h3>CAMERA</h3><p><b>Video</b> from a network camera, stored as the camera encoded it.</p></div>
+  </div>
+  <figure><img src="/synthetic-night.svg" alt="A synthetic night: oxygen trace with posture strip" width="960" height="360"><figcaption>A made-up night from the project's generator. The review screen shows a real one this way, with video and sound at any moment.</figcaption></figure>
+</section>
+
+<section class="slide">
+  <p class="kicker">WHAT THE FIRST NIGHT TAUGHT</p>
+  <h2>The recording held. The camera could not see posture.</h2>
+  <ul>
+    <li><b>It ran unattended</b> for five and a half hours on a mid-range Android phone, with no gaps in ring, video or sound.</li>
+    <li><b>Pose software found nothing to read.</b> The room was dark and the sleeper was under a duvet, so there was no body in the picture.</li>
+    <li><b>Hand labels work.</b> The ring reports movement at each turn, which tells a person where in the night to look.</li>
+    <li><b>An open puzzle.</b> The oxygen trace shifted level at several turns. Either breathing changed with position or the ring sat differently on the finger. One night cannot separate them.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <p class="kicker">VALUES</p>
+  <h2>What the project holds to.</h2>
+  <div class="cols">
+    <div><h3>01</h3><p><b>Your night stays yours.</b> On the device. No account, no server, no analytics.</p></div>
+    <div><h3>02</h3><p><b>Measure, and leave diagnosis to medicine.</b> It counts falls in oxygen and does not name their cause.</p></div>
+    <div><h3>03</h3><p><b>Keep the raw signal.</b> Every figure traces to a file a person can open.</p></div>
+    <div><h3>04</h3><p><b>Open in three ways.</b> Source, data and participation, against the Open³ standard.</p></div>
+    <div><h3>05</h3><p><b>Say what is not known.</b> Each claim states what it rests on.</p></div>
+    <div><h3>06</h3><p><b>Go gently.</b> A measuring tool can add to worry as easily as relieve it.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">DESIGN</p>
+  <h2>One app, useful on the first evening and open on the bench.</h2>
+  <div class="cols">
+    <div><h3>SOURCES</h3><p>A ring, a microphone, a camera, a tilt sensor, an imported CPAP card. <b>One module per device.</b></p></div>
+    <div><h3>STREAMS</h3><p>Timestamped tables and media files, <b>stored plainly</b>, independent of the device.</p></div>
+    <div><h3>ANALYSERS</h3><p>Read streams, write new ones, <b>record their settings</b>. Two can run side by side.</p></div>
+    <div><h3>PROFILES</h3><p>A small text file naming all of the above. <b>Pick one and press Start</b>, or edit one and share it.</p></div>
+  </div>
+  <p class="soft" style="margin-top:1.6rem">A proposal. The code has the module boundaries and does not yet have the plug-in interfaces.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">BEYOND APNOEA</p>
+  <h2>Nights are worth watching for more than one reason.</h2>
+  <ul>
+    <li><b>Other conditions.</b> Oxygen, pulse, movement and sound at night matter in several areas of health. The documents are meant to cover them, from cited sources.</li>
+    <li><b>The human side.</b> Many people delay being tested, and many stop treatment. The reasons are often emotional. A section of the documents is reserved for what is known about that.</li>
+    <li><b>A shared reference.</b> Short markdown pages that anyone can correct, each saying what it rests on.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <p class="kicker">GOALS</p>
+  <h2>Where it is going.</h2>
+  <div class="cols">
+    <div><h3>NOW</h3><p>More nights from one person. Posture by hand. <b>Falls per hour by posture</b>, with the delay between breath and finger measured.</p></div>
+    <div><h3>NEXT</h3><p>A tilt sensor on the torso. A checked measure of snoring. <b>Results across nights with stated uncertainty.</b> The plug-in interfaces and profiles.</p></div>
+    <div><h3>LATER</h3><p>More rings and cameras, the phone's own camera, CPAP data, an iPhone app, and <b>documents that others maintain</b>.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">TAKING PART</p>
+  <h2>Open source, open data, open participation.</h2>
+  <ul>
+    <li><b>Documents.</b> Correct a page, add a source, write a missing one.</li>
+    <li><b>Code.</b> A new device or algorithm is a new module behind the same interface.</li>
+    <li><b>Computing.</b> The project would like to accept donated computing and AI model usage, and will list whatever it accepts.</li>
+    <li><b>Never recordings.</b> No video, sound or readings of a real person go in the repository. A generator makes synthetic nights instead.</li>
+  </ul>
+  <p class="soft" style="margin-top:1.4rem">MIT licence. Scored against <a href="https://opencubed.org">Open³</a>, with every score still at zero until the evidence is checked.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">WHERE IT STANDS</p>
+  <h2>One person, one phone, one ring, one camera, one full night.</h2>
+  <p>Nothing has been concluded about sleeping position. The value so far is a recorder that works, a review that makes a night legible, and a written account of what did not work.</p>
+  <div class="go">
+    <a class="main" href="https://github.com/anselm/douroucouli">Source on GitHub</a>
+    <a href="https://github.com/anselm/douroucouli/tree/main/docs">Documents</a>
+    <a href="/">Home</a>
+  </div>
+  <p class="colophon">Drafted by Claude (Fable 5.2) for Anselm Hook, 18 December 2026. Revision 1. Machine-drafted and not yet reviewed by a person.</p>
+</section>
+
+<div class="bar"><button id="prev" aria-label="Previous slide">‹</button><span id="count"></span><button id="next" aria-label="Next slide">›</button></div>
+<noscript><style>.slide{display:flex}body.deck{overflow:auto}.bar{display:none}</style></noscript>
+<script src="/deck.js"></script>
+</body>
+</html>

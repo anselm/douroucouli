@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Douroucouli: open sleep monitoring</title>
+<meta name="description" content="An open project for measuring your own sleep at home: a finger oximeter ring, a phone and optionally a camera, with every reading kept in files you own.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="top">
+  <a class="pill" href="/deck.html">Pitch deck</a>
+  <a class="pill" href="https://github.com/anselm/douroucouli">Source</a>
+  <details class="menu"><summary class="pill" aria-label="Menu">☰</summary><nav>
+    <a href="/">Home</a><a href="/deck.html">Pitch deck</a>
+    <a href="https://github.com/anselm/douroucouli/tree/main/docs">Documents</a>
+    <a href="https://github.com/anselm/douroucouli/blob/main/ARCHITECTURE.md">Architecture</a>
+    <a href="https://github.com/anselm/douroucouli/blob/main/DATA.md">Personal data</a>
+    <a href="https://github.com/anselm/douroucouli/blob/main/OPEN3.md">Open³ ledger</a>
+    <a href="https://github.com/anselm/douroucouli/blob/main/CONTRIBUTING.md">Taking part</a>
+  </nav></details>
+</div>
+<main>
+<svg class="mark" viewBox="0 0 120 84" aria-hidden="true"><circle class="r" cx="34" cy="38" r="28"/><circle class="r" cx="86" cy="38" r="28"/><circle class="i" cx="34" cy="38" r="25.5"/><circle class="i" cx="86" cy="38" r="25.5"/><circle class="p" cx="34" cy="38" r="17"/><circle class="p" cx="86" cy="38" r="17"/><circle class="h" cx="27" cy="31" r="4.5"/><circle class="h" cx="79" cy="31" r="4.5"/><path class="n" d="M54 70h12l-6 9z"/></svg>
+<h1>Douroucouli</h1>
+<p class="say">doo-roo-KOO-lee · the owl monkey, the only monkey active at night</p>
+
+<p class="lead">Open tools for measuring your own sleep at home, over many ordinary nights, with every reading kept in files you own.</p>
+<p>A finger oximeter ring, a phone and optionally a camera record the night. A review screen lines them up on one clock. A set of plain documents explains what each measurement can and cannot tell you.</p>
+
+<div class="go">
+  <a class="main" href="/deck.html">Read the pitch deck</a>
+  <a href="https://github.com/anselm/douroucouli/tree/main/docs">Documents</a>
+  <a href="https://github.com/anselm/douroucouli">Source on GitHub</a>
+</div>
+
+<figure>
+  <img src="/synthetic-night.svg" alt="A synthetic night: blood oxygen over six and a half hours, with falls, and sleeping posture shown as a strip underneath" width="960" height="360">
+  <figcaption>A made-up night from the project's generator: blood oxygen, movement ticks along the top, and posture underneath. No real recording appears on this site or in the repository.</figcaption>
+</figure>
+
+<h2>Why</h2>
+<p>A sleep clinic can measure a great deal, but for one or two nights, often in an unfamiliar bed. Consumer trackers run every night but report a score and keep the underlying signal to themselves.</p>
+<p>Between the two there is room for something a person can run for weeks, that keeps every raw reading, and that is open about how each number is produced.</p>
+<p>The project began with one person's question: does the position I sleep in change how often my blood oxygen falls? Sleep apnoea is the first area of focus. The same recordings could serve other reasons people watch their nights.</p>
+
+<h2>What it records today</h2>
+<dl>
+  <div><dt>Blood oxygen, pulse and movement</dt><dd>Once a second from a Wellue O2Ring S, read directly over Bluetooth.</dd></div>
+  <div><dt>Sound</dt><dd>The phone's microphone, without the phone's noise suppression.</dd></div>
+  <div><dt>Video</dt><dd>A network camera's stream, stored as the camera encoded it.</dd></div>
+</dl>
+<p class="note" style="margin-top:1.3rem">One clock stamps everything. A night is a folder of CSV, MP4 and M4A files on the phone. The review marks each fall in oxygen, plays any moment, takes posture labels entered by hand, and counts falls per hour in each posture.</p>
+
+<h2>Values</h2>
+<dl>
+  <div><dt>Your night stays yours</dt><dd>Recordings live on the device that made them. There is no account, no server and no analytics.</dd></div>
+  <div><dt>Measure, and leave diagnosis to medicine</dt><dd>The app counts falls in blood oxygen. It does not measure airflow, so it cannot name their cause, and it does not replace a sleep study.</dd></div>
+  <div><dt>Keep the raw signal</dt><dd>Every figure shown can be traced to a file a person can open. An analysis never alters what it read, so a better one can be run later.</dd></div>
+  <div><dt>Open in three ways</dt><dd>Open source, open data and open participation, measured against the <a href="https://opencubed.org">Open³</a> standard with a public evidence ledger.</dd></div>
+  <div><dt>Say what is not known</dt><dd>Each document states what it rests on. Where that is one person on one night, it says so.</dd></div>
+  <div><dt>Go gently</dt><dd>Many people put off dealing with their sleep for reasons that are not practical ones. A measuring tool can add to worry as easily as relieve it, and the project wants that kept in view.</dd></div>
+</dl>
+
+<h2>Goals</h2>
+<ol class="plain">
+  <li>Give one person a trustworthy answer to one question about their own sleep, with enough nights behind it and the uncertainty stated.</li>
+  <li>Be useful on the first evening: choose your equipment, press one button, see your night in plain words.</li>
+  <li>Be a workbench for people studying sleep: new sensors and new algorithms plug in, run side by side, and can be compared.</li>
+  <li>Grow a shared reference on night-time monitoring that anyone can correct, covering more than apnoea.</li>
+  <li>Build a community that contributes code, documents and donated computing, with every source of support disclosed.</li>
+</ol>
+
+<h2>Where it stands</h2>
+<p>Early. The app has been run by one person, on one phone, with one ring and one camera, for one full night. Reading posture automatically from video did not work for a sleeper under bedding in a dark room, so posture is labelled by hand for now. Nothing has been concluded about sleeping position yet.</p>
+<p>The design for plugging in other sensors and algorithms is <a href="https://github.com/anselm/douroucouli/blob/main/ARCHITECTURE.md">a written proposal</a> that the code does not yet follow.</p>
+
+<p class="colophon">Drafted by Claude (Fable 5.2) for Anselm Hook, 18 December 2026. Revision 1. Machine-drafted and not yet reviewed by a person. Code and documents are under the MIT licence.</p>
+</main>
+</body>
+</html>

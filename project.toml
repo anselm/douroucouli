@@ -1,8 +1,8 @@
 name = "douroucouli"
 horizon = "2026"
-repo = ""
+repo = "anselm/douroucouli"
 code = "local"
-deploy = "none"
+deploy = "exe:douroucouli"
 status = "active"        # active | parked (struck through on the dashboard) | archived (hidden)
 autodeploy = false
-notes = ""
+notes = "Public. Open sleep monitoring: Android app, docs wiki, site and pitch deck. Came out of the private sleeplab project."

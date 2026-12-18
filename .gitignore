@@ -1,3 +1,8 @@
 node_modules/
-dist/
+models/
+runs/
+nights/
+*.mp4
+*.m4a
+.camera
 .env
